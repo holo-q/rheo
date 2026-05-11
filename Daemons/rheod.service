@@ -1,0 +1,16 @@
+[Unit]
+Description=rheo — generic job-router daemon (admission/quota/lane control plane)
+After=default.target
+
+[Service]
+Type=simple
+ExecStart=%h/.local/bin/rheod
+Restart=on-failure
+RestartSec=3
+
+# Inherit the user session env so XDG_RUNTIME_DIR resolves to the user runtime
+# socket dir. Don't set DISPLAY — rheod is headless.
+Environment=RUST_LOG=info,rheo=debug
+
+[Install]
+WantedBy=default.target
